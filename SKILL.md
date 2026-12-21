@@ -11,7 +11,7 @@ Use the current assistant to translate by default. Complete preparation, transla
 
 Resolve the skill root from this file. Use its `.venv/bin/python` on macOS and Linux or `.venv/Scripts/python.exe` on Windows. Use absolute paths for scripts, inputs and the output directory. Keep each project's working files outside the skill.
 
-If the interpreter is missing, follow the installation steps in [README.md](README.md) or [中文说明](README.zh-CN.md). In an already installed skill folder, run `python3 install.py codex` or `python3 install.py claude` with `--skills-dir` set to the folder's parent. Use the resulting interpreter for `scripts/clip.py --check`. If the client has already copied the files, avoid a second install location.
+If the interpreter is missing, follow the installation steps in [README.md](README.md) or [中文说明](README.zh-CN.md). In an already installed skill folder, run `python3 install.py codex`, `python3 install.py claude` or `python3 install.py gemini` (Google Antigravity) with `--skills-dir` set to the folder's parent. Use the resulting interpreter for `scripts/clip.py --check`. If the client has already copied the files, avoid a second install location.
 
 ## Find and cut
 

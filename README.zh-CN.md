@@ -2,11 +2,11 @@
 
 [English](README.md) · [Skill 操作说明](SKILL.md)
 
-把英文访谈剪成**带中英双语字幕的视频**。给 Codex 或 Claude Code 一个 YouTube 链接、一段本地素材，或者按顺序给出多个片段，就能拿到保留英文原声的 MP4 和可编辑的 SRT 字幕。
+把英文访谈剪成**带中英双语字幕的视频**。给 Codex、Claude Code 或 Google Antigravity（Gemini） 一个 YouTube 链接、一段本地素材，或者按顺序给出多个片段，就能拿到保留英文原声的 MP4 和可编辑的 SRT 字幕。
 
 **使用现有订阅即可。** 当前对话里的助手负责翻译，Whisper 在本机转录，FFmpeg 负责剪辑和压制。默认流程无需额外申请翻译 API Key。
 
-## 复制这句话给 Codex 或 Claude Code
+## 复制这句话给 Codex、Claude Code 或 Google Antigravity（Gemini）
 
 在能联网、能执行本地命令的会话中，发送下面这一整句。
 
@@ -25,7 +25,7 @@
 ## 给助手的安装步骤
 
 1. 用户要求安装时，把公开仓库克隆到新的工作目录，先阅读 `install.py`、`requirements.txt` 和 [SKILL.md](SKILL.md)。按当前客户端选择下表中的一条命令。
-2. 在仓库根目录运行安装器。Windows 将 `python3` 换成 `py -3`。若只有 [uv](https://docs.astral.sh/uv/getting-started/installation/)，可用 `uv run --no-project --python 3.12 install.py codex`，Claude Code 把最后一个参数改成 `claude`。两者都没有时，在用户授权范围内用系统包管理器安装 uv。
+2. 在仓库根目录运行安装器。Windows 将 `python3` 换成 `py -3`。若只有 [uv](https://docs.astral.sh/uv/getting-started/installation/)，可用 `uv run --no-project --python 3.12 install.py codex`，Claude Code 和 Antigravity 分别将最后一个参数改成 `claude` 和 `gemini`。两者都没有时，在用户授权范围内用系统包管理器安装 uv。
 3. 确认安装器报告中文渲染测试通过、JavaScript 运行时可用，并打印已安装的 Python 路径。进入安装目录，用该解释器运行 `-B -m unittest discover -s tests -v`，解决报错后再确认安装成功。
 4. 如果用户同时给了视频，直接读取安装目录中的 `SKILL.md`，在本次对话里继续剪辑。后续若客户端还没有识别新技能，可新开一个会话。
 
@@ -33,6 +33,9 @@
 | --- | --- | --- |
 | [Codex](https://developers.openai.com/codex/skills/) | `python3 install.py codex` | `~/.agents/skills/bilingual-video` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `python3 install.py claude` | `~/.claude/skills/bilingual-video` |
+| [Google Antigravity (Gemini)](https://antigravity.google/docs/skills/) | `python3 install.py gemini` | `~/.gemini/config/skills/bilingual-video` |
+
+在 [Google Antigravity](https://antigravity.google/docs/install/) 本地客户端登录 Google 账号并选择 Gemini。可使用免费额度或 Google AI Pro / Ultra 套餐额度。发送上面的安装请求后，用 `/skills` 在 CLI 中确认已加载 `bilingual-video`。由当前会话翻译，无需设置 `GEMINI_API_KEY`。此安装方式适用于 Antigravity，Gemini 网页聊天无法直接运行本地脚本。尚未实测 Google 账号下的完整流程。
 
 安装器使用 Python 3.11 或 3.12。已有 Python 3.9 及以上版本和 pip 时，必要时会通过 uv 获取 Python 3.12。它会创建独立的 `.venv`，安装 [requirements.txt](requirements.txt) 中的依赖。若 Codex 已在 `~/.codex/skills` 安装旧版且标准位置空闲，会沿用原目录。也可以通过 `--skills-dir` 指定技能的父目录。
 

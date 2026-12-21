@@ -2,11 +2,11 @@
 
 [简体中文](README.zh-CN.md) · [Skill instructions](SKILL.md)
 
-Turn an English interview into a clip with **Chinese and English subtitles**. Give Codex or Claude Code a YouTube link, a local file, or a few excerpts in playback order. You get an MP4 with the original audio and an editable SRT.
+Turn an English interview into a clip with **Chinese and English subtitles**. Give Codex, Claude Code or Google Antigravity (Gemini) a YouTube link, a local file, or a few excerpts in playback order. You get an MP4 with the original audio and an editable SRT.
 
 **Use your existing subscription.** The assistant in your current session translates the captions. Whisper transcribes locally and FFmpeg edits the video. The default workflow needs no separate translation API key.
 
-## Send this to Codex or Claude Code
+## Send this to Codex, Claude Code or Google Antigravity (Gemini)
 
 Copy the whole line into a local session that can run commands and access the internet.
 
@@ -25,7 +25,7 @@ You can also ask for a topic, for example “Find the part where the speaker exp
 ## Installation instructions for the assistant
 
 1. When asked to install, clone the public repository into a fresh working directory. Read `install.py`, `requirements.txt` and [SKILL.md](SKILL.md) before running the installer. Use the client that received the request.
-2. From the checkout, run **one** of the commands below. On Windows use `py -3` in place of `python3`. With only [uv](https://docs.astral.sh/uv/getting-started/installation/) available, use `uv run --no-project --python 3.12 install.py codex` or substitute `claude`. If both Python and uv are missing, install uv using the platform's package manager with the user's permission.
+2. From the checkout, run **one** of the commands below. On Windows use `py -3` in place of `python3`. With only [uv](https://docs.astral.sh/uv/getting-started/installation/) available, use `uv run --no-project --python 3.12 install.py codex` or substitute `claude` or `gemini`. If both Python and uv are missing, install uv using the platform's package manager with the user's permission.
 3. Confirm the installer reports a working renderer, a JavaScript runtime and the installed Python path. Run that interpreter with `-B -m unittest discover -s tests -v` from the installed directory. Resolve any failures before reporting success.
 4. For a video request in the same session, read the installed `SKILL.md` directly and continue. If the client has not discovered the new skill yet, open a fresh session for subsequent requests.
 
@@ -33,6 +33,9 @@ You can also ask for a topic, for example “Find the part where the speaker exp
 | --- | --- | --- |
 | [Codex](https://developers.openai.com/codex/skills/) | `python3 install.py codex` | `~/.agents/skills/bilingual-video` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `python3 install.py claude` | `~/.claude/skills/bilingual-video` |
+| [Google Antigravity (Gemini)](https://antigravity.google/docs/skills/) | `python3 install.py gemini` | `~/.gemini/config/skills/bilingual-video` |
+
+Sign in to a local [Google Antigravity](https://antigravity.google/docs/install/) client with your Google account and select Gemini. Free or Google AI Pro / Ultra quotas apply. After sending the installation prompt above, check for `bilingual-video` with `/skills` in the CLI. Session translation requires no `GEMINI_API_KEY`. Gemini web chat cannot run the local scripts directly. An end-to-end run with a Google account remains unverified.
 
 The installer uses Python 3.11 or 3.12. Starting with Python 3.9+ and pip, it can fetch Python 3.12 via uv when necessary. It creates a private `.venv` and installs the dependencies listed in [requirements.txt](requirements.txt). A previous Codex installation under `~/.codex/skills` is reused when the standard location is empty. A custom skills parent can be set with `--skills-dir`.
 

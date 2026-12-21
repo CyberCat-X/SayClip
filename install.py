@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install this checkout as a personal Codex or Claude Code skill."""
+"""Install this checkout as a personal Codex, Claude Code or Google Antigravity skill."""
 from __future__ import annotations
 
 import argparse
@@ -22,6 +22,8 @@ FONT_SHA = "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"
 
 
 def skill_directory(client):
+    if client in ("gemini", "antigravity"):
+        return Path.home() / ".gemini" / "config" / "skills" / "bilingual-video"
     if client == "claude":
         root = Path(os.getenv("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
         return root / "skills" / "bilingual-video"
@@ -118,7 +120,7 @@ def install(target, update):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("client", choices=["codex", "claude"])
+    parser.add_argument("client", choices=["codex", "claude", "gemini", "antigravity"])
     parser.add_argument("--skills-dir", type=Path, help="Override the parent directory for this skill")
     parser.add_argument("--update", action="store_true", help="Replace the listed skill files with this checkout")
     args = parser.parse_args()

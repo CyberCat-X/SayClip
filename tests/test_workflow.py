@@ -10,12 +10,19 @@ from unittest.mock import Mock, patch
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import install
 import clip
 import match
 import translate
 
 
 class WorkflowTests(unittest.TestCase):
+    def test_antigravity_skill_directory(self):
+        expected = Path.home() / ".gemini/config/skills/bilingual-video"
+        for client in ("gemini", "antigravity"):
+            self.assertEqual(install.skill_directory(client), expected)
+
     def test_invalid_ranges_and_timelines(self):
         self.assertEqual(clip.seconds("1:02:03.25"), 3723.25)
         for bad in ["-1", "nan", "1:61", "1:2:3:4"]:
