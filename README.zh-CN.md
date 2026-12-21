@@ -13,7 +13,7 @@
 在能联网、能执行本地命令的会话中，发送下面这一整句。
 
 ```text
-请为我当前使用的助手安装 https://github.com/cyberleo112/SayClip ，按 README 自动配置依赖并完成自检。用当前订阅会话直接翻译，无需 API Key。
+请为我当前使用的助手安装 https://github.com/CyberCat-X/SayClip ，按 README 自动配置依赖并完成自检。用当前订阅会话直接翻译，无需 API Key。
 ```
 
 安装完成后，可以先试一段 12 秒的 MIT 访谈。
