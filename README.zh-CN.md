@@ -1,4 +1,6 @@
-# 中英双语视频剪辑 · Bilingual Video
+# ✂️ 张嘴就剪 · SayClip
+
+**你动嘴，AI 动剪。**
 
 [English](README.md) · [Skill 操作说明](SKILL.md)
 

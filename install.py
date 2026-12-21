@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install this checkout as a personal Codex, Claude Code or Google Antigravity skill."""
+"""Install SayClip (张嘴就剪) for Codex, Claude Code or Google Antigravity."""
 from __future__ import annotations
 
 import argparse
@@ -15,7 +15,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parent
 FILES = ("requirements.txt", "README.md", "README.zh-CN.md", "install.py",
          "scripts/clip.py", "scripts/match.py", "scripts/media.py", "scripts/translate.py",
-         "tests/test_workflow.py", "SKILL.md")
+         "tests/test_workflow.py", "agents/openai.yaml", "SKILL.md")
 FONT_URL = ("https://raw.githubusercontent.com/notofonts/noto-cjk/"
             "f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf")
 FONT_SHA = "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"

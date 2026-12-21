@@ -1,9 +1,9 @@
 ---
 name: bilingual-video
-description: Cut English interviews from YouTube or local media, find original clips behind a reference edit, combine excerpts and export an MP4 with Chinese-over-English subtitles plus an SRT. Use for 视频下载剪辑、中英双语字幕、原片定位 or 多段合并.
+description: SayClip (张嘴就剪) cuts English interviews from YouTube or local media, finds original clips behind a reference edit, combines excerpts and exports an MP4 with Chinese-over-English subtitles plus an SRT. Use for 视频下载剪辑、中英双语字幕、原片定位 or 多段合并.
 ---
 
-# Bilingual Video
+# 张嘴就剪 · SayClip
 
 Use the current assistant to translate by default. Complete preparation, translation, rendering and verification in the same task. No external translation credential is required. Never read subscription tokens or browser credentials. Only use `--provider` and `--model` if the user explicitly selects a separate backend.
 

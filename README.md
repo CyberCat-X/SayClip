@@ -1,4 +1,6 @@
-# Bilingual Video
+# ✂️ SayClip · 张嘴就剪
+
+**You say it. AI clips it.**
 
 [简体中文](README.zh-CN.md) · [Skill instructions](SKILL.md)
 
