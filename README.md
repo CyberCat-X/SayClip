@@ -13,7 +13,7 @@ Turn an English interview into a clip with **Chinese and English subtitles**. Gi
 Copy the whole line into a local session that can run commands and access the internet.
 
 ```text
-Install https://github.com/cyberleo112/bilingual-video for the assistant I'm using now. Follow the README, set up dependencies, run the checks, and use this session to translate without an API key.
+Install https://github.com/cyberleo112/SayClip for the assistant I'm using now. Follow the README, set up dependencies, run the checks, and use this session to translate without an API key.
 ```
 
 Then try a 12-second clip from the McGovern Institute.
